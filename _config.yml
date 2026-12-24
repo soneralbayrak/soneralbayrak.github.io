@@ -1,0 +1,47 @@
+# soneralbayrak.com — site configuration
+# Built by GitHub Pages' own Jekyll pipeline (no Actions workflow needed).
+
+title: Soner Albayrak
+tagline: Theoretical Physicist
+description: >-
+  Soner Albayrak is a theoretical physicist at the Department of Physics,
+  Middle East Technical University, working on cosmology, the conformal
+  bootstrap, and holography.
+url: "https://soneralbayrak.com"
+baseurl: ""
+# GitHub Pages applies its default theme (Primer) unless told otherwise, and
+# Primer brings its own /assets/css/style.css, which lands on the same address
+# as this site's stylesheet. This site has its own layout and styles, so the
+# theme is switched off.
+theme: null
+lang: en
+timezone: Europe/Istanbul
+
+author:
+  name: Soner Albayrak
+
+# These two plugins are on GitHub Pages' allow-list; nothing else is needed.
+# jekyll-sitemap is kept for robots.txt only: the sitemap itself is the
+# site's own sitemap.xml, which lists the pages and never a file.
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .bundle
+  - .jekyll-cache

@@ -1,0 +1,31 @@
+<!-- Running head: the site's pages (the current one in ink), the mark
+     that shows the current section while scrolling (like \rightmark), and
+     at the right the tools: the language pair, on pages that exist in both
+     languages, and the theme toggle, which main.js appends. -->
+<header class="running-head">
+  <div class="inner">
+    <nav class="site-nav" aria-label="{{ s.site_nav }}">
+      {%- for item in site.data.nav %}
+      {%- assign href = item.url %}
+      {%- if lang != "en" %}{% assign key = "url_" | append: lang %}{% if item[key] %}{% assign href = item[key] %}{% endif %}{% endif %}
+      {%- assign current = false %}
+      {%- if item.url == "/" %}
+        {%- if page.url == item.url or page.url == item.url_tr %}{% assign current = true %}{% endif %}
+      {%- elsif page.url contains item.url %}{% assign current = true %}
+      {%- endif %}
+      <a href="{{ href | relative_url }}"{% if current %} aria-current="page"{% endif %}>{{ item.label[lang] }}</a>
+      {%- endfor %}
+    </nav>
+    <span class="mark" id="mark" aria-hidden="true">{% if page.mark != nil %}{{ page.mark }}{% else %}{{ page.title }}{% endif %}</span>
+    <div class="tools">
+      {%- if page.translation %}
+      {%- comment %} en / tr, in that order whatever the page's language; the
+          current one in ink, the other a link. Lowercase in the markup so the
+          running head's small caps set them like the page names. {% endcomment %}
+      {%- capture en %}{% if lang == "en" %}<span class="current" lang="en">en</span>{% else %}<a href="{{ page.translation.url | relative_url }}" hreflang="en" lang="en" aria-label="English">en</a>{% endif %}{% endcapture %}
+      {%- capture tr %}{% if lang == "tr" %}<span class="current" lang="tr">tr</span>{% else %}<a href="{{ page.translation.url | relative_url }}" hreflang="tr" lang="tr" aria-label="Türkçe">tr</a>{% endif %}{% endcapture %}
+      <nav class="lang-nav" aria-label="{{ s.language }}">{{ en }}<span class="sep" aria-hidden="true">/</span>{{ tr }}</nav>
+      {%- endif %}
+    </div>
+  </div>
+</header>

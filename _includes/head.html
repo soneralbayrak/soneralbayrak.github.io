@@ -1,0 +1,40 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>
+/* Theme: apply a saved choice before the first paint so the page never
+   flashes the wrong colours. Without a saved choice, or without JavaScript,
+   the page follows the system setting. The toggle itself is in main.js.
+   This must stay inline: an external script would arrive after the paint. */
+(function () {
+  try {
+    var t = localStorage.getItem("theme");
+    if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})();
+</script>
+{%- if page.title == site.title %}
+<title>{{ site.title }} — {{ page.byline | default: site.tagline }}</title>
+{%- else %}
+<title>{{ page.title }} — {{ site.title }}</title>
+{%- endif %}
+{%- comment %} jekyll-seo-tag writes the description, canonical URL, Open Graph
+    and Twitter cards and JSON-LD; the <title> above is ours so it can keep
+    the em dash. {% endcomment %}
+{% seo title=false %}
+<link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+{%- comment %} Mathematics, opt-in. A page with `math: true` in its front
+    matter loads KaTeX; every other page loads nothing from anywhere.
+    kramdown turns $$…$$ in Markdown into \(…\) and \[…\], which
+    auto-render looks for by default. KaTeX's stylesheet comes before the
+    site's so the site's math rules win. {% endcomment %}
+{%- if page.math %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {throwOnError: false});"></script>
+{%- endif %}
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+{%- if page.translation %}
+<link rel="alternate" hreflang="{{ lang }}" href="{{ page.url | absolute_url }}">
+<link rel="alternate" hreflang="{{ page.translation.lang }}" href="{{ page.translation.url | absolute_url }}">
+{%- endif %}

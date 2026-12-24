@@ -1,0 +1,18 @@
+---
+layout: none
+---
+<?xml version="1.0" encoding="UTF-8"?>
+{%- comment %}
+The site's own sitemap: it lists the pages and nothing else, so no file
+(PDF, image, …) is ever advertised to search engines, wherever it is put.
+Because this file exists, the jekyll-sitemap plugin does not write its own
+(it would also list every PDF). A page with `sitemap: false` in its front
+matter is left out too.
+{%- endcomment %}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for p in site.html_pages %}
+{%- unless p.sitemap == false %}
+  <url><loc>{{ p.url | absolute_url | xml_escape }}</loc></url>
+{%- endunless %}
+{%- endfor %}
+</urlset>

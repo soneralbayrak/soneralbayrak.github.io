@@ -1,0 +1,26 @@
+# Links in the running head, in order. `url` is the English page and
+# `url_tr` its Turkish twin, which Turkish pages link to instead (an entry
+# without `url_tr` would link to the English page from both). The label of
+# the current page is set in ink, the others in soft ink. The home link is
+# the first entry.
+
+- url: /
+  url_tr: /tr/
+  label:
+    en: Home
+    tr: Ana sayfa
+- url: /research/
+  url_tr: /tr/research/
+  label:
+    en: Research
+    tr: Araştırma
+- url: /teaching/
+  url_tr: /tr/teaching/
+  label:
+    en: Teaching
+    tr: Dersler
+- url: /schedule/
+  url_tr: /tr/schedule/
+  label:
+    en: Schedule
+    tr: Program

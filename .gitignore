@@ -1,0 +1,15 @@
+# Build output and caches
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+
+# Local preview only (bundle install); GitHub Pages uses its own gems
+vendor/
+.bundle/
+Gemfile.lock
+
+# Operating-system clutter
+.DS_Store
+Thumbs.db
+*Zone.Identifier

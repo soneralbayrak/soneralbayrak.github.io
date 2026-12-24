@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+{%- assign lang = page.lang | default: site.lang -%}
+{%- assign s = site.data.strings[lang] -%}
+<html lang="{{ lang }}">
+<head>
+{% include head.html %}
+</head>
+<body>
+
+{% include running-head.html %}
+
+<div class="paper">
+
+  {% include titleblock.html %}
+
+  <div class="body-grid">
+    {% include toc.html %}
+    <main id="content">
+{{ content }}
+    </main>
+  </div>
+
+  {% include colophon.html %}
+
+</div>
+
+<script src="{{ '/assets/js/main.js' | relative_url }}"></script>
+</body>
+</html>

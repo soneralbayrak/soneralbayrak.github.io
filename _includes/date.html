@@ -1,0 +1,8 @@
+{%- comment -%}
+Writes a date as "19 September 2026" (or "19 Eylül 2026"), taking the month
+name from _data/strings.yml so Turkish pages get Turkish months. Liquid's own
+date filter only knows English names.
+Usage: {% include date.html date=page.last_revised %}
+{%- endcomment -%}
+{%- assign m = include.date | date: "%-m" | minus: 1 -%}
+{{ include.date | date: "%-d" }} {{ s.months[m] }} {{ include.date | date: "%Y" -}}

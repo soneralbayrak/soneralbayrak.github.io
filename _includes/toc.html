@@ -1,0 +1,30 @@
+{%- comment -%}
+\tableofcontents, from the page's front matter:
+
+  toc:
+    - { id: this-semester, title: This semester }
+    - { id: past-teaching, title: Past teaching, children: [ { id: courses, title: Courses } ] }
+
+Only the order is maintained by hand: the numbers come from CSS counters, the
+same ones that number the headings, so the two can no longer drift apart.
+Each id must match the id of a <section>/<article> (HTML pages) or of a
+heading written as `## Title {#id}` (Markdown pages).
+{%- endcomment -%}
+{%- if page.toc %}
+    <nav class="toc" aria-label="{{ s.contents }}">
+      <p class="toc-title sc">{{ s.contents }}</p>
+      <ol>
+      {%- for item in page.toc %}
+        <li><a href="#{{ item.id }}">{{ item.title }}</a>
+        {%- if item.children %}
+          <ol>
+          {%- for child in item.children %}
+            <li><a href="#{{ child.id }}">{{ child.title }}</a></li>
+          {%- endfor %}
+          </ol>
+        {%- endif %}
+        </li>
+      {%- endfor %}
+      </ol>
+    </nav>
+{%- endif %}

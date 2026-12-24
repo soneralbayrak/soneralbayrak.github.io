@@ -1,0 +1,48 @@
+{%- comment -%}
+\maketitle. Two forms:
+- the plain title block (every page): title, byline, affiliation, date line;
+- the profile form (a page with `photo:` in its front matter, i.e. the
+  homepage): a portrait beside the name, with the page's `links:` list
+  under the byline, in the manner of a CV head.
+`affiliation: false` in a page's front matter drops the affiliation line
+(the homepage does this); any other value replaces the default one.
+The date line comes from `last_revised:`; a page without it (the
+schedule) shows no date line at all.
+The link to the page's other language is in the running head, not here.
+{%- endcomment -%}
+{%- capture meta -%}
+  {%- if page.last_revised %}
+  <p class="date sc">{{ s.last_revised }} {% include date.html date=page.last_revised %}</p>
+  {%- endif %}
+{%- endcapture -%}
+{%- if page.photo %}
+<header class="titleblock profile" id="top">
+  <div class="portrait">
+    <img src="{{ page.photo.src | relative_url }}" alt="{{ page.photo.alt }}" width="{{ page.photo.width }}" height="{{ page.photo.height }}" decoding="async">
+  </div>
+  <div class="identity">
+    <h1>{{ page.title }}</h1>
+    <p class="author">{{ page.byline | default: site.author.name }}</p>
+    {%- unless page.affiliation == false %}
+  <p class="affil">{{ page.affiliation | default: s.affiliation }}</p>
+  {%- endunless %}
+    {%- if page.links %}
+    <ul class="docs contact">
+      {%- for l in page.links %}
+      <li><a href="{{ l.url }}">{{ l.label }}<span class="ft">{{ l.type }}</span></a></li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+    {{ meta }}
+  </div>
+</header>
+{%- else %}
+<header class="titleblock" id="top">
+  <h1>{{ page.title }}</h1>
+  <p class="author">{{ page.byline | default: site.author.name }}</p>
+  {%- unless page.affiliation == false %}
+  <p class="affil">{{ page.affiliation | default: s.affiliation }}</p>
+  {%- endunless %}
+  {{ meta }}
+</header>
+{%- endif %}
